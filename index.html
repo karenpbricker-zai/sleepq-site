@@ -118,6 +118,27 @@
   }
   .brand-name { font-family: "DM Serif Display"; font-size: 30px; color: var(--text); }
 
+  /* Promo banner — shown only between data-start and data-end (see script at end of body) */
+  .promo-banner {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 6px 14px;
+    padding: 12px max(24px, calc((100% - 1280px) / 2));
+    background: linear-gradient(90deg, var(--surface) 0%, #1d5468 50%, var(--surface) 100%);
+    border-bottom: 1px solid rgba(240,180,138,.35);
+    font-size: 15px; line-height: 1.4; text-align: center;
+  }
+  .promo-banner[hidden] { display: none; }
+  .promo-banner .promo-icon { color: var(--orange); font-size: 18px; }
+  .promo-banner strong { color: var(--orange); font-weight: 700; }
+  .promo-banner .promo-fine { color: var(--muted); font-size: 13px; }
+  .promo-banner .promo-cta {
+    color: var(--bg); background: var(--orange);
+    padding: 6px 14px; border-radius: 999px;
+    font-weight: 700; font-size: 14px; text-decoration: none; white-space: nowrap;
+    transition: opacity .15s ease;
+  }
+  .promo-banner .promo-cta:hover { opacity: .9; }
+
   /* App store badges */
   .store-row { display: flex; gap: 16px; flex-wrap: wrap; }
   .store-btn {
@@ -387,6 +408,9 @@
     .footer-head { grid-template-columns: 1fr; }
     .footer-bot { flex-direction: column; align-items: flex-start; }
     .floating-pill { font-size: 13px; padding: 8px 14px; }
+    .promo-banner { font-size: 14px; padding-block: 10px; gap: 4px 10px; }
+    .promo-banner .promo-icon { display: none; }
+    .promo-banner .promo-fine { font-size: 12px; }
     .hero-phone .fp-top { left: 0; }
     .hero-phone .fp-bot { right: 0; }
     .exps-mock .fp-1 { right: 0; }
@@ -400,6 +424,16 @@
 </head>
 <body>
 <div class="page">
+
+  <!-- NEW YEAR PROMO — dates must match the App Store Connect introductory offer.
+       data-end is exclusive: the banner disappears at local midnight starting that day.
+       While active, every [data-promo-text] element on the page swaps to that text. -->
+  <aside class="promo-banner" id="promo-banner" data-start="2026-12-01" data-end="2027-02-01" aria-label="New Year offer" hidden>
+    <i class="ph-fill ph-sparkle promo-icon" aria-hidden="true"></i>
+    <span><strong>New Year offer:</strong> get 3 months of SleepQ Premium free when you start your trial by January 31.</span>
+    <span class="promo-fine">New subscribers on iPhone. Cancel anytime.</span>
+    <a class="promo-cta" href="https://apps.apple.com/us/app/sleepq-sleep-coach/id6758531470">Claim 3 free months</a>
+  </aside>
 
   <!-- HERO -->
   <section class="section hero grad-a">
@@ -429,7 +463,7 @@
         <p class="hero-sub">SleepQ is your AI sleep coach. It runs personalized experiments on your nights, then tells you exactly what's moving your numbers.</p>
         <div class="trust-row">
           <span class="trust-item"><i class="ph-fill ph-check-circle"></i> Free forever · No credit card</span>
-          <span class="trust-item"><i class="ph-fill ph-check-circle"></i> 7-day free Premium trial</span>
+          <span class="trust-item"><i class="ph-fill ph-check-circle"></i> <span data-promo-text="3-month free Premium trial">7-day free Premium trial</span></span>
         </div>
         <div class="store-row">
           <a class="store-btn" href="https://apps.apple.com/us/app/sleepq-sleep-coach/id6758531470" aria-label="Download on the App Store">
@@ -569,7 +603,7 @@
     <div class="sec-head">
       <span class="eyebrow">Pricing</span>
       <h2 class="serif sec-title">Free forever. Premium for the parts that change your nights.</h2>
-      <p class="sec-sub">7-day Premium trial. Cancel anytime.</p>
+      <p class="sec-sub" data-promo-text="New Year offer: 3-month Premium trial through January 31. Cancel anytime.">7-day Premium trial. Cancel anytime.</p>
       <p class="sec-sub feedback-note">We'd love your feedback to help improve SleepQ. <a href="mailto:support@sleepq.app?subject=SleepQ%20feedback">Send us your thoughts</a> and receive one month of Premium as a thank you.</p>
     </div>
 
@@ -601,7 +635,7 @@
           <div class="feature"><i class="ph ph-check"></i> Daily insights &amp; detailed reports</div>
         </div>
         <div class="grow"></div>
-        <a class="btn" href="https://apps.apple.com/us/app/sleepq-sleep-coach/id6758531470">Start 7-day free trial</a>
+        <a class="btn" href="https://apps.apple.com/us/app/sleepq-sleep-coach/id6758531470" data-promo-text="Start 3-month free trial">Start 7-day free trial</a>
       </div>
 
       <div class="price-card">
@@ -618,7 +652,7 @@
           <div class="feature"><i class="ph ph-check"></i> Priority support</div>
         </div>
         <div class="grow"></div>
-        <a class="btn" href="https://apps.apple.com/us/app/sleepq-sleep-coach/id6758531470">Start 7-day free trial</a>
+        <a class="btn" href="https://apps.apple.com/us/app/sleepq-sleep-coach/id6758531470" data-promo-text="Start 3-month free trial">Start 7-day free trial</a>
       </div>
     </div>
   </section>
@@ -715,7 +749,7 @@
       Now live on the App Store.
     </span>
     <h2 class="fc-title">Stop guessing. Sleep better in 7 nights.</h2>
-    <p class="fc-sub">Download SleepQ free and start your 7-day Premium trial today.</p>
+    <p class="fc-sub" data-promo-text="Download SleepQ free and start your 3-month Premium trial by January 31.">Download SleepQ free and start your 7-day Premium trial today.</p>
     <div class="store-row">
       <a class="store-btn" href="https://apps.apple.com/us/app/sleepq-sleep-coach/id6758531470" aria-label="Download on the App Store">
         <i class="ph-fill ph-apple-logo"></i>
@@ -782,5 +816,20 @@
 
 </div>
 
+<script>
+  (function () {
+    var banner = document.getElementById('promo-banner');
+    if (!banner) return;
+    var now = new Date();
+    var start = new Date(banner.dataset.start + 'T00:00:00');
+    var end = new Date(banner.dataset.end + 'T00:00:00');
+    var active = now >= start && now < end;
+    banner.hidden = !active;
+    if (!active) return;
+    document.querySelectorAll('[data-promo-text]').forEach(function (el) {
+      el.textContent = el.dataset.promoText;
+    });
+  })();
+</script>
 </body>
 </html>
